@@ -870,20 +870,48 @@ void drawGrid()
   glBegin(GL_LINES); // рисуем линии
 
   // вертикальные линии
+  int xPos = 0;
   for (int x = 0; x <= WIDTH; x++)
   {
-    glVertex2f(x * CELL_SIZE, 0);
-    glVertex2f(x * CELL_SIZE, WINDOW_HEIGHT);
+    glVertex2f(xPos, 0);
+    glVertex2f(xPos, WINDOW_HEIGHT);
+    xPos += CELL_SIZE;
   }
 
   // горизонтальные линии
+  int yPos = 0;
   for (int y = 0; y <= HEIGHT; y++)
   {
-    glVertex2f(0, y * CELL_SIZE);
-    glVertex2f(WINDOW_WIDTH, y * CELL_SIZE);
+    glVertex2f(0, yPos);
+    glVertex2f(WINDOW_WIDTH, yPos);
+    yPos += CELL_SIZE;
   }
 
   glEnd();
+}
+
+void benchmarkDrawGrid()
+{
+  const int repeats = 10000;
+
+  for (int i = 0; i < 100; i++)
+  {
+    drawGrid();
+  }
+
+  glFinish();
+  double start = glfwGetTime();
+
+  for (int i = 0; i < repeats; i++)
+  {
+    drawGrid();
+  }
+
+  glFinish();
+  double end = glfwGetTime();
+  double averageTime = (end - start) * 1000000.0 / repeats;
+
+  printf("drawGrid: %.6f us/call\n", averageTime);
 }
 
 void drawWalls()
@@ -1012,6 +1040,7 @@ int main(void)
   // benchmarkSpawnFood();
   // benchmarkDrawSnake();
   // benchmarkIsWall();
+  // benchmarkDrawGrid();
 
   // сбрасываем тестовую змейку и начинаем обычную игру
   restartGame();
