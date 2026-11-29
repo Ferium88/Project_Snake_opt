@@ -753,38 +753,33 @@ void drawSnake()
 {
   glBegin(GL_QUADS);
 
-  for (int i = 0; i < snakeLength; i++)
-  {
-    if (i == 0)
-    {
-      // Голова
-      glColor3f(0.0f, 0.7f, 0.0f);
-    }
-    else
-    {
-      // Тело
-      glColor3f(0.0f, 0.5f, 0.0f);
-    }
+  // вычисляем координаты головы
+  float x = snake[0].x * CELL_SIZE;
+  float y = snake[0].y * CELL_SIZE;
+  // рисуем голову
+  glColor3f(0.0f, 0.7f, 0.0f);
+  drawSquareVertices(x, y, CELL_SIZE, CELL_SIZE);
+  // рисуем глаза
+  glColor3f(0.0f, 0.0f, 0.0f);
 
+  float eyeSize = CELL_SIZE / 6.0f;
+
+  drawSquareVertices(x + CELL_SIZE * 0.25f, y + CELL_SIZE * 0.25f, eyeSize, eyeSize);
+
+  drawSquareVertices(x + CELL_SIZE * 0.65f, y + CELL_SIZE * 0.25f, eyeSize, eyeSize);
+  
+  // устанавливаем цвет тела один раз
+  glColor3f(0.0f, 0.5f, 0.0f);
+
+  // рисуем сегменты тела
+  for (int i = 1; i < snakeLength; i++)
+  {
     float x = snake[i].x * CELL_SIZE;
     float y = snake[i].y * CELL_SIZE;
 
     drawSquareVertices(x, y, CELL_SIZE, CELL_SIZE);
-
-    // Глаза только для головы
-    if (i == 0)
-    {
-      glColor3f(0.0f, 0.0f, 0.0f); // чёрные глаза
-
-      float eyeSize = CELL_SIZE / 6.0f;
-
-      // левый глаз
-      drawSquareVertices(x + CELL_SIZE * 0.25f, y + CELL_SIZE * 0.25f, eyeSize, eyeSize);
-
-      // правый глаз
-      drawSquareVertices(x + CELL_SIZE * 0.65f, y + CELL_SIZE * 0.25f, eyeSize, eyeSize);
-    }
   }
+
   glEnd();
 }
 
