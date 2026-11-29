@@ -760,10 +760,13 @@ void key_callback(GLFWwindow *window, int key, int scancode, int action, int mod
 
 void drawSquareVertices(float x, float y, float width, float height)
 {
+  float right = x + width;
+  float bottom = y + height;
+
   glVertex2f(x, y);
-  glVertex2f(x + width, y);
-  glVertex2f(x + width, y + height);
-  glVertex2f(x, y + height);
+  glVertex2f(right, y);
+  glVertex2f(right, bottom);
+  glVertex2f(x, bottom);
 }
 
 void drawSquare(float x, float y, float width, float height)
