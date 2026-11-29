@@ -170,12 +170,6 @@ int isWall(int x, int y)
     int top_s = top_b + 3;
     int bottom_s = bottom_b;
 
-    // внешние стены
-    if (x == 0 || x == WIDTH - 1 || y == 0 || y == HEIGHT - 1)
-    {
-      return 1;
-    }
-
     // левая палочка
     if (x == left_b && y >= top_b && y <= bottom_b)
     {
@@ -207,6 +201,38 @@ int isWall(int x, int y)
     }
   }
   return 0;
+}
+
+void benchmarkIsWall()
+{
+  GameMode oldMode = mode;
+  mode = LEVEL_MAZE;
+
+  int repeats = 100000;
+  volatile int result = 0;
+
+  double start = glfwGetTime();
+
+  for (int i = 0; i < repeats; i++)
+  {
+    for (int x = 0; x < WIDTH; x++)
+    {
+      for (int y = 0; y < HEIGHT; y++)
+      {
+        result += isWall(x, y);
+      }
+    }
+  }
+
+  double end = glfwGetTime();
+
+  double calls = (double)repeats * WIDTH * HEIGHT;
+  double time = (end - start) * 1000000.0 / calls;
+
+  printf("isWall: %.6f us/call\n", time);
+  printf("Result: %d\n", result);
+
+  mode = oldMode;
 }
 
 int isInsideField(int x, int y) // внутри поля
@@ -981,7 +1007,8 @@ int main(void)
 
   // benchmarkSnakeCell();
   // benchmarkSpawnFood();
-  benchmarkDrawSnake();
+  // benchmarkDrawSnake();
+  // benchmarkIsWall();
 
   // сбрасываем тестовую змейку и начинаем обычную игру
   restartGame();
